@@ -1,0 +1,87 @@
+# Helicone Local Development - Service Port Reference
+#
+# This file documents the default port assignments for all
+# Helicone services in local development.
+
+infrastructure:
+  postgresql:
+    port: 54388
+    description: "PostgreSQL database (via Docker Compose)"
+    container: helicone-postgres-flyway-test
+
+  clickhouse_http:
+    port: 18123
+    description: "ClickHouse HTTP interface (analytics)"
+    container: helicone-clickhouse
+
+  clickhouse_native:
+    port: 19000
+    description: "ClickHouse native interface"
+    container: helicone-clickhouse
+
+  minio_api:
+    port: 9000
+    description: "MinIO S3-compatible API"
+    container: helicone-minio
+
+  minio_console:
+    port: 9001
+    description: "MinIO web console"
+    container: helicone-minio
+
+  redis:
+    port: 6379
+    description: "Redis cache"
+
+  mailhog_smtp:
+    port: 1025
+    description: "MailHog SMTP (email testing)"
+    container: mailhog
+
+  mailhog_web:
+    port: 8025
+    description: "MailHog web UI"
+    container: mailhog
+
+application:
+  jawn:
+    port: 8585
+    description: "Jawn backend API server"
+    healthcheck: "GET /healthcheck"
+
+  web:
+    port: 3000
+    description: "Next.js web dashboard"
+    alt_port: 3008
+    alt_description: "When using dev:better-auth"
+
+workers:
+  openai_proxy:
+    port: 8787
+    type: OPENAI_PROXY
+    description: "OpenAI-specific proxy"
+
+  helicone_api:
+    port: 8788
+    type: HELICONE_API
+    description: "Helicone API worker"
+
+  gateway_api:
+    port: 8789
+    type: GATEWAY_API
+    description: "Generic gateway (any provider)"
+
+  anthropic_proxy:
+    port: 8790
+    type: ANTHROPIC_PROXY
+    description: "Anthropic-specific proxy"
+
+  generate_api:
+    port: 8791
+    type: GENERATE_API
+    description: "Generate API worker"
+
+  ai_gateway:
+    port: 8793
+    type: AI_GATEWAY_API
+    description: "Unified AI gateway with billing"
